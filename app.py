@@ -7,6 +7,11 @@ customers = pd.read_csv(file_path)
 
 st.title("Customer Retention Dashboard")
 st.write("Explore customer activity, product use, and churn.")
+summary_path = Path(__file__).parent / "executive_summary.md"
+
+if summary_path.exists():
+    st.subheader("Executive Summary")
+    st.markdown(summary_path.read_text(encoding="utf-8"))
 
 # Filters
 st.sidebar.header("Customer filters")
