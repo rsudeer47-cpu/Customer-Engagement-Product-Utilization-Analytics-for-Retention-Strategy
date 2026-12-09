@@ -185,10 +185,34 @@ if not at_risk.empty:
     )
 
 with st.expander("View matching customer records"):
+    show_identifiers = st.checkbox(
+        "Show customer ID and surname",
+        value=False
+    )
+
     if not filtered.empty:
-        safe_columns = filtered.drop(columns=["CustomerId", "Surname"], errors="ignore")
-        st.caption("Names and customer IDs are hidden. Showing up to 100 matching rows.")
-        st.dataframe(safe_columns.head(100), hide_index=True, use_container_width=True)
+        if show_identifiers:
+            st.warning("This table includes identifying customer details.")
+            columns = [
+                "CustomerId", "Surname", "Age", "Geography", "Balance",
+                "NumOfProducts", "IsActiveMember", "Exited"
+            ]
+            st.dataframe(
+                filtered[columns].head(100),
+                hide_index=True,
+                use_container_width=True
+            )
+        else:
+            st.caption("Names and customer IDs are hidden.")
+            safe_columns = filtered.drop(
+                columns=["CustomerId", "Surname"],
+                errors="ignore"
+            )
+            st.dataframe(
+                safe_columns.head(100),
+                hide_index=True,
+                use_container_width=True
+            )
     else:
         st.write("There are no rows to show for the current filters.")
 
